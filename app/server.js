@@ -40,14 +40,20 @@ function createServer(options={}){
 
   function cookie(req,name){const m=(req.headers.cookie||'').match(new RegExp('(?:^|;\\s*)'+name+'=([0-9a-f]{64})'));return m?m[1]:'';}
   function lanAuthed(req){const t=cookie(req,'sf_lan');return !!t&&lan.sessions.has(crypto.createHash('sha256').update(t).digest('hex'));}
-  function pairPage(res,msg='',status=200){
+  const PAIR_TEXT={
+    es:{title:'Conectar con Sentinel',lead:'Escribe el código de 6 cifras que muestra Sentinel en tu PC, en Ajustes → Móvil.',label:'Código de 6 cifras',button:'Conectar',fine:'Solo funciona dentro de tu red local. Nada sale a internet.',tooMany:'Demasiados intentos. Espera un minuto.',wrong:'Código incorrecto.'},
+    en:{title:'Connect to Sentinel',lead:'Enter the 6-digit code Sentinel shows on your PC, in Settings → Phone.',label:'6-digit code',button:'Connect',fine:'Works only inside your local network. Nothing goes to the internet.',tooMany:'Too many attempts. Wait a minute.',wrong:'Wrong code.'}
+  };
+  const pairLang=req=>/^es\b/i.test(String(req&&req.headers['accept-language']||''))?'es':'en';
+  function pairPage(res,msgKey='',status=200,req=null){
+    const lang=pairLang(req),T=PAIR_TEXT[lang],msg=msgKey?T[msgKey]:'';
     res.writeHead(status,{...SECURITY,'Content-Type':'text/html; charset=utf-8'});
-    res.end(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Conectar con Sentinel</title><link rel="stylesheet" href="/pair.css"></head><body><main class="pair"><img src="/assets/sentinel-mark.svg" alt="" width="56" height="56"><h1>Conectar con Sentinel</h1><p>Escribe el código de 6 cifras que muestra Sentinel en tu PC, en Ajustes → Móvil.</p><form method="post" action="/pair"><input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required autofocus aria-label="Código de 6 cifras"><button>Conectar</button></form>${msg?`<p class="err" role="alert">${msg}</p>`:''}<p class="fine">Solo funciona dentro de tu red local. Nada sale a internet.</p></main></body></html>`);
+    res.end(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${T.title}</title><link rel="stylesheet" href="/pair.css"></head><body><main class="pair"><img src="/assets/sentinel-mark.svg" alt="" width="56" height="56"><h1>${T.title}</h1><p>${T.lead}</p><form method="post" action="/pair"><input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required autofocus aria-label="${T.label}"><button>${T.button}</button></form>${msg?`<p class="err" role="alert">${msg}</p>`:''}<p class="fine">${T.fine}</p></main></body></html>`);
   }
   function handlePair(req,res){
     const ip=req.socket.remoteAddress||'?',now=Date.now();
     const rec=(lan.attempts.get(ip)||[]).filter(t=>now-t<60000);
-    if(rec.length>=5)return pairPage(res,'Demasiados intentos. Espera un minuto.',429);
+    if(rec.length>=5)return pairPage(res,'tooMany',429,req);
     let body='';req.on('data',c=>{body+=c;if(body.length>300)req.destroy();});
     req.on('end',()=>{
       const code=(new URLSearchParams(body).get('code')||'').trim();
@@ -55,7 +61,7 @@ function createServer(options={}){
       if(!ok){
         rec.push(now);lan.attempts.set(ip,rec);
         if(rec.length>=5)newCode(); // muchos fallos: el código cambia
-        return pairPage(res,'Código incorrecto.',403);
+        return pairPage(res,'wrong',403,req);
       }
       const token=crypto.randomBytes(32).toString('hex');
       lan.sessions.set(crypto.createHash('sha256').update(token).digest('hex'),{ip,at:now});
@@ -72,7 +78,7 @@ function createServer(options={}){
     if(isLan&&!lanAuthed(req)){
       if(pathname==='/pair'&&req.method==='POST')return handlePair(req,res);
       if(!(req.method==='GET'&&(pathname==='/pair.css'||pathname==='/assets/sentinel-mark.svg'))){
-        if(req.method==='GET'&&pathname!=='/api')return pairPage(res);
+        if(req.method==='GET'&&pathname!=='/api')return pairPage(res,'',200,req);
         res.writeHead(401,headers);return res.end();
       }
     }

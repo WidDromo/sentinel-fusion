@@ -1,6 +1,6 @@
 {
   "name": "sentinel-fusion",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Local-first notes, canvas and code map. Linked Markdown notes that know your code.",
   "main": "desktop/main.js",
@@ -19,7 +19,7 @@
     "bench:agent": "node scripts/bench-agent-io.js",
     "test:tray": "node scripts/tray-selftest.js",
     "test": "node --test tests/*.test.js",
-    "check": "node --check app/atlas.js && node --check ui/atlas.js && node --check app/core.js && node --check app/security.js && node --check app/agent-tools.js && node --check app/mcp.js && node --check app/server.js && node --check app/workspace.js && node --check app/vault.js && node --check ui/editor.js && node --check ui/canvas.js && node --check ui/plugins.js && node --check ui/sw.js && node --check bin/sentinel.js && node --check ui/app.js && node --check desktop/main.js && node --check desktop/preload.js && node --check scripts/bench-retrieval.js && node --check scripts/bench-agent-io.js && node --check scripts/tray-selftest.js",
+    "check": "node --check app/atlas.js && node --check ui/atlas.js && node --check app/core.js && node --check app/security.js && node --check app/agent-tools.js && node --check app/mcp.js && node --check app/server.js && node --check app/workspace.js && node --check app/vault.js && node --check ui/i18n.js && node --check ui/editor.js && node --check ui/canvas.js && node --check ui/plugins.js && node --check ui/sw.js && node --check bin/sentinel.js && node --check ui/app.js && node --check desktop/main.js && node --check desktop/preload.js && node --check scripts/bench-retrieval.js && node --check scripts/bench-agent-io.js && node --check scripts/tray-selftest.js",
     "build:win": "electron-builder --win nsis portable --x64"
   },
   "devDependencies": {

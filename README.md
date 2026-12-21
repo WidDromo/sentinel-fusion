@@ -83,7 +83,7 @@ Rather not install anything? Use `Sentinel-Fusion-Portable-<version>.exe`.
 
 **Requirements:** 64-bit Windows 10 or 11. For phone access, your PC and phone must be on the same network.
 
-> **Note:** the app's interface is in Spanish for now. Notes, canvases and code can be in any language.
+**Languages:** the interface comes in English and Spanish. Change it in Settings → Experience → Language. Notes, canvases and code can be in any language.
 
 ## Run from source
 

@@ -65,7 +65,7 @@ Activa **Ajustes → Móvil**, abre en el teléfono la dirección que aparece y 
 
 ## Hazlo tuyo con plugins
 
-Un plugin es una carpeta con `manifest.json` y `main.js`. Puede añadir comandos a la paleta, texto a la barra de estado, retoques a la vista de notas y reaccionar a eventos. Incluye un plugin de ejemplo, «Tareas pendientes». [Guía para crear uno →](docs/PLUGINS.es.md)
+Un plugin es una carpeta con `manifest.json` y `main.js`. Puede añadir comandos a la paleta, texto a la barra de estado, retoques a la vista de notas y reaccionar a eventos. Incluye un plugin de ejemplo, «Open tasks» (tareas pendientes). [Guía para crear uno →](docs/PLUGINS.es.md)
 
 ## Para agentes de IA
 
@@ -80,6 +80,8 @@ Claude Code, Codex y otros agentes pueden usar el mismo índice por MCP o por la
 3. Windows puede mostrar «Windows protegió su PC», porque el instalador todavía no está firmado. Pulsa **Más información → Ejecutar de todas formas**. Puedes comprobar el archivo con el SHA-256 publicado en cada versión.
 
 ¿No quieres instalar nada? Usa `Sentinel-Fusion-Portable-<versión>.exe`.
+
+**Idiomas:** la interfaz está en inglés y en español. Cámbiala en Ajustes → Experiencia → Idioma.
 
 **Requisitos:** Windows 10 u 11 de 64 bits. Para el móvil, el PC y el teléfono en la misma red.
 

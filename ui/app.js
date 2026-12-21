@@ -5,8 +5,9 @@ const $ = sel => document.querySelector(sel);
 const $$ = sel => Array.from(document.querySelectorAll(sel));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const fmt = n => new Intl.NumberFormat('es-CL').format(n || 0);
-const formatDate = s => { try { return new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(s)); } catch { return '—'; } };
+const LOCALE = (window.sfI18n && window.sfI18n.locale) || 'es-CL';
+const fmt = n => new Intl.NumberFormat(LOCALE).format(n || 0);
+const formatDate = s => { try { return new Intl.DateTimeFormat(LOCALE, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(s)); } catch { return '—'; } };
 // Prioridad: "Reducir animaciones" de la app > "Animar aunque el sistema las desactive" > preferencia del sistema.
 const systemReducesMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const prefersReducedMotion = () => document.body.classList.contains('reduce-motion') || (!document.body.classList.contains('motion-on') && systemReducesMotion());
@@ -102,13 +103,13 @@ async function renderAgentSetup() {
   $('#agent-hint').textContent = AGENT_HINTS[agentTab];
   $$('[data-agent-tab]').forEach(b => { const on = b.dataset.agentTab === agentTab; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
 }
-const fmtTime = iso => { const d = new Date(iso); return d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+const fmtTime = iso => { const d = new Date(iso); return d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
 async function renderAgentActivity() {
   const a = await run('agentActivity', { limit: 80 }, true);
   if (!a) return;
-  $('#agent-calls').textContent = (a.totals.calls || 0).toLocaleString('es');
-  $('#agent-tokens').textContent = (a.totals.tokens || 0).toLocaleString('es');
-  $('#agent-errors').textContent = (a.totals.errors || 0).toLocaleString('es');
+  $('#agent-calls').textContent = (a.totals.calls || 0).toLocaleString(LOCALE);
+  $('#agent-tokens').textContent = (a.totals.tokens || 0).toLocaleString(LOCALE);
+  $('#agent-errors').textContent = (a.totals.errors || 0).toLocaleString(LOCALE);
   const first = agentSeen.size === 0;
   $('#agent-log').innerHTML = a.calls.length ? a.calls.map(c => {
     const key = c.at + c.tool;
@@ -376,6 +377,7 @@ function renderSettings() {
   $('#pref-reduce').checked = !!state.settings.reduceMotion;
   $('#pref-tray').checked = state.settings.closeToTray !== false;
   $('#pref-contrast').checked = !!state.settings.highContrast;
+  if ($('#pref-lang') && window.sfI18n) $('#pref-lang').value = window.sfI18n.lang;
   $('#pref-motion').checked = !!state.settings.motionOverride;
   $('#pref-motion').disabled = !!state.settings.reduceMotion;
   $('#pref-motion-row').classList.toggle('hidden', !systemReducesMotion());
@@ -711,7 +713,7 @@ function graphMeasures(g) {
   const orphans = g.live.filter(x => !deg.get(x.id)).length;
   return { n, m, density: n > 1 ? 2 * m / (n * (n - 1)) : 0, meanDegree: n ? 2 * m / n : 0, comps, orphans };
 }
-const num = (v, d = 2) => new Intl.NumberFormat('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+const num = (v, d = 2) => new Intl.NumberFormat(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 function renderReadout(g) {
   const k = graphMeasures(g);
   $('#graph-stats').innerHTML = `<span><i>n</i> ${fmt(k.n)}</span><span><i>m</i> ${fmt(k.m)}</span><span><i>ρ</i> ${num(k.density, 4)}</span><span><i>k̄</i> ${num(k.meanDegree)}</span><span>${fmt(k.comps)} ${k.comps === 1 ? 'componente' : 'componentes'}</span><span>${fmt(k.orphans)} ${k.orphans === 1 ? 'huérfano' : 'huérfanos'}</span>`;
@@ -1019,6 +1021,7 @@ function initEvents() {
     setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('done'); }, 1600);
   });
   pref('#pref-reduce', 'reduceMotion'); pref('#pref-motion', 'motionOverride'); pref('#pref-tray', 'closeToTray'); pref('#pref-contrast', 'highContrast');
+  $('#pref-lang')?.addEventListener('change', e => window.sfI18n && window.sfI18n.setLang(e.target.value));
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => graphMain?.setActive(false));
   if (window.sentinelDesktop?.onRefresh) window.sentinelDesktop.onRefresh(() => refreshAll());
   // Otro agente (CLI/MCP) puede cambiar el estado: al volver a la ventana se refresca.

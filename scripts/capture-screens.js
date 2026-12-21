@@ -12,7 +12,7 @@ function seed(engine) {
   const demo = engine.list().projects.find(p => /garden/i.test(p.name)) || engine.list().projects[0];
   engine.selectProject({ projectId: demo.id });
   const note = t => engine.addNote({ projectId: demo.id, text: t });
-  note('# Daily template\n#plantilla\n\n## Today\n- [ ] \n\n## Ideas\n');
+  note('# Daily template\n#template\n\n## Today\n- [ ] \n\n## Ideas\n');
   note('# Growing\n\nPlants grow in [[Plants]] and get a boost from [[Watering]]. #gameplay\n\n- [x] Grow time set to 45 s\n- [ ] Add a golden seed\n');
   note('# Economy\n\nCoins come from [[Shop]]. See also [[Growing]]. #economy\n');
   note(`# Inventory screen
@@ -65,6 +65,8 @@ app.whenReady().then(async () => {
   const port = await srv.start();
   seed(srv.engine);
   const win = new BrowserWindow({ width: 1440, height: 900, show: false, backgroundColor: '#000000' });
+  await win.loadURL(`http://127.0.0.1:${port}/`);
+  await win.webContents.executeJavaScript("localStorage.setItem('sentinel.lang', 'en')");
   await win.loadURL(`http://127.0.0.1:${port}/`);
   await wait(2500);
   const js = code => win.webContents.executeJavaScript(`(async()=>{${code}})()`);

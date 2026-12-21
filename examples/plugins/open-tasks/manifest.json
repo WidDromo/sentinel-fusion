@@ -1,0 +1,7 @@
+{
+  "id": "open-tasks",
+  "name": "Open tasks",
+  "version": "1.0.0",
+  "author": "Sentinel Fusion",
+  "description": "Counts the unfinished tasks in all your notes, collects them into one note with a command and highlights TODO/FIXME in the preview."
+}

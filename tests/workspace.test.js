@@ -65,19 +65,19 @@ test('plugins: instalar ejemplo, activar, servir solo si está activo, quitar', 
   t.after(() => { app.server.close(); fs.rmSync(home, { recursive: true, force: true }); });
   const call = async (action, args = {}) => (await fetch(`http://127.0.0.1:${port}/api`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, args }) })).json();
   const list = await call('plugins');
-  assert.ok(list.data.samples.some(s => s.id === 'tareas-pendientes'));
-  assert.equal((await call('installPlugin', { sample: 'tareas-pendientes' })).ok, true);
-  assert.equal((await fetch(`http://127.0.0.1:${port}/plugins/tareas-pendientes/main.js`)).status, 404, 'desactivado: no se sirve');
-  assert.equal((await call('setPlugin', { id: 'tareas-pendientes', enabled: true })).ok, true);
-  const js = await fetch(`http://127.0.0.1:${port}/plugins/tareas-pendientes/main.js`);
+  assert.ok(list.data.samples.some(s => s.id === 'open-tasks'));
+  assert.equal((await call('installPlugin', { sample: 'open-tasks' })).ok, true);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/plugins/open-tasks/main.js`)).status, 404, 'desactivado: no se sirve');
+  assert.equal((await call('setPlugin', { id: 'open-tasks', enabled: true })).ok, true);
+  const js = await fetch(`http://127.0.0.1:${port}/plugins/open-tasks/main.js`);
   assert.equal(js.status, 200);
   assert.match(js.headers.get('content-type'), /javascript/);
   assert.match(await js.text(), /registerPlugin/);
-  assert.equal((await fetch(`http://127.0.0.1:${port}/plugins/tareas-pendientes/manifest.json`)).status, 404);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/plugins/open-tasks/manifest.json`)).status, 404);
   assert.equal((await fetch(`http://127.0.0.1:${port}/plugins/..%2F..%2Fstate/main.js`)).status, 404);
   assert.equal((await call('installPlugin', { from: 'relativa/x' })).ok, false);
   assert.equal((await call('installPlugin', { sample: '../../app' })).ok, false);
-  assert.equal((await call('removePlugin', { id: 'tareas-pendientes' })).ok, true);
+  assert.equal((await call('removePlugin', { id: 'open-tasks' })).ok, true);
   assert.equal((await call('plugins')).data.plugins.length, 0);
 });
 
@@ -90,7 +90,8 @@ test('móvil: emparejar con código de un solo uso; acciones limitadas desde la 
   assert.equal(s.running, true); assert.match(s.code, /^\d{6}$/);
   const lan = `http://127.0.0.1:${s.port}`; // el servidor de red escucha en todas las interfaces
   const home1 = await fetch(lan + '/');
-  assert.match(await home1.text(), /Conectar con Sentinel/, 'sin emparejar: página de código');
+  assert.match(await home1.text(), /Connect to Sentinel/, 'sin emparejar: página de código');
+  assert.match(await (await fetch(lan + '/', { headers: { 'Accept-Language': 'es-CL,es;q=0.9' } })).text(), /Conectar con Sentinel/, 'en español si el teléfono está en español');
   assert.equal((await fetch(lan + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"action":"notes"}' })).status, 401);
   const bad = await fetch(lan + '/pair', { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'code=' + (s.code === '000000' ? '111111' : '000000') });
   assert.equal(bad.status, 403);

@@ -61,4 +61,4 @@ on plugins you understand or that come from someone you trust.
 Obsidian plugins don't run as they are, because their API is different. Many can be ported by swapping their
 API calls for the ones in this table.
 
-The sample plugin is in [`examples/plugins/tareas-pendientes`](../examples/plugins/tareas-pendientes).
+The sample plugin is in [`examples/plugins/open-tasks`](../examples/plugins/open-tasks).

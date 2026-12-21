@@ -189,7 +189,8 @@ function openNote(id, { line } = {}) {
   if (line !== undefined) gotoLine(line);
   window.dispatchEvent(new CustomEvent('sf:note-open', { detail: { id: n.id, title: noteTitle(n.text) } }));
 }
-async function newNote(text = '# Sin título\n\n', select = true) {
+const L = s => (window.sfI18n ? window.sfI18n.tr(s) : s);
+async function newNote(text = '# ' + L('Sin título') + '\n\n', select = true) {
   if (W.id && W.text !== W.saved) await saveNow();
   const n = await run('addNote', { text, kind: 'note', agent: 'user' });
   if (!n) return null;
@@ -242,7 +243,7 @@ async function resolveConflict(mode) {
 // Renombrar: si cambió el título y otras notas enlazan el anterior, ofrece actualizar esos enlaces (como Obsidian).
 function offerRename(oldT, newT) {
   W.oldTitle = newT;
-  if (!oldT || norm(oldT) === 'sin título') return;
+  if (!oldT || ['sin título', 'untitled'].includes(norm(oldT))) return;
   const re = new RegExp('\\[\\[' + oldT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[\\]|#])', 'gi');
   const hits = state.notes.filter(n => n.id !== W.id && re.test(n.text));
   if (!hits.length) return;
@@ -275,16 +276,16 @@ function toggleBookmark() {
 }
 
 // ---------- nota diaria y plantillas ----------
-function templates() { return state.notes.filter(n => tagsOf(n.text).includes('plantilla')); }
+function templates() { return state.notes.filter(n => { const t = tagsOf(n.text); return t.includes('plantilla') || t.includes('template'); }); }
 function fillTemplate(t, title) {
-  return t.replace(/^.*#plantilla.*\n?/m, '').replace(/\{\{\s*date\s*\}\}|\{\{\s*fecha\s*\}\}/gi, today()).replace(/\{\{\s*time\s*\}\}|\{\{\s*hora\s*\}\}/gi, nowTime()).replace(/\{\{\s*title\s*\}\}|\{\{\s*titulo\s*\}\}/gi, title);
+  return t.replace(/^.*#(?:plantilla|template)\b.*\n?/m, '').replace(/\{\{\s*date\s*\}\}|\{\{\s*fecha\s*\}\}/gi, today()).replace(/\{\{\s*time\s*\}\}|\{\{\s*hora\s*\}\}/gi, nowTime()).replace(/\{\{\s*title\s*\}\}|\{\{\s*titulo\s*\}\}/gi, title);
 }
 async function dailyNote() {
   const t = today();
   const found = findNoteByTitle(t);
   if (found) return openNote(found.id);
-  const tpl = state.notes.find(n => norm(noteTitle(n.text)) === 'plantilla diaria');
-  const body = tpl ? fillTemplate(tpl.text.replace(/^#\s+.*\n?/, ''), t) : '\n## Tareas\n- [ ] \n\n## Notas\n';
+  const tpl = state.notes.find(n => ['plantilla diaria', 'daily template'].includes(norm(noteTitle(n.text))));
+  const body = tpl ? fillTemplate(tpl.text.replace(/^#\s+.*\n?/, ''), t) : (window.sfI18n && window.sfI18n.lang === 'en' ? '\n## Tasks\n- [ ] \n\n## Notes\n' : '\n## Tareas\n- [ ] \n\n## Notas\n');
   await newNote(`# ${t}\n${body.startsWith('\n') ? '' : '\n'}${body}`, false);
   $('#w-editor').focus();
 }

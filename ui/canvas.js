@@ -28,7 +28,7 @@ async function openCanvas(id) {
   fitCanvas();
 }
 async function newCanvas() {
-  const c = await run('saveCanvas', { name: 'Canvas ' + new Date().toLocaleDateString('es-CL'), data: { nodes: [{ id: cvId(), type: 'text', x: -150, y: -60, width: 300, height: 120, text: '# Idea central\nDoble clic en el fondo para crear tarjetas. Arrastra desde los puntos para unirlas.' }], edges: [] } });
+  const c = await run('saveCanvas', { name: 'Canvas ' + new Date().toLocaleDateString(window.sfI18n ? window.sfI18n.locale : 'es-CL'), data: { nodes: [{ id: cvId(), type: 'text', x: -150, y: -60, width: 300, height: 120, text: L('# Idea central\nDoble clic en el fondo para crear tarjetas. Arrastra desde los puntos para unirlas.') }], edges: [] } });
   if (!c) return;
   await loadCanvasList();
   openCanvas(c.id);

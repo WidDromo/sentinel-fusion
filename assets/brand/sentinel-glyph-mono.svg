@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 9 50 50" role="img" aria-label="Sentinel Fusion">
+  <!-- Variante monocroma sin contenedor (currentColor). Bandeja, favicon, documentos, fondos claros u oscuros. -->
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M17.5 41.5C24 41.5 26 33 32 33S40 24.5 46.5 24.5" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="32" cy="33" r="5.2" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="currentColor" mask="url(#cut)">
+    <path d="M29.6 13.5C25.4 12.2 21 13.6 18.9 17.1 14.6 17.6 11.7 21.4 12.5 25.6 9.4 28 9 32.6 11.5 35.6 9.7 39.4 11.4 44.2 15.6 45.8 16.6 50.4 21.6 53 26 51.2 27.2 52 28.5 52.4 29.6 52.4Z"/>
+    <path d="M34.4 13.5C38.6 12.2 43 13.6 45.1 17.1 49.4 17.6 52.3 21.4 51.5 25.6 54.6 28 55 32.6 52.5 35.6 54.3 39.4 52.6 44.2 48.4 45.8 47.4 50.4 42.4 53 38 51.2 36.8 52 35.5 52.4 34.4 52.4Z"/>
+  </g>
+  <circle cx="32" cy="33" r="3.3" fill="currentColor"/>
+</svg>

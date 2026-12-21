@@ -1,0 +1,7 @@
+{
+  "id": "tareas-pendientes",
+  "name": "Tareas pendientes",
+  "version": "1.0.0",
+  "author": "Sentinel Fusion",
+  "description": "Cuenta las tareas sin hacer de todas tus notas, las junta en una nota con un comando y resalta TODO/FIXME en la vista previa."
+}

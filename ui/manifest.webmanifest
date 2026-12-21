@@ -1,0 +1,15 @@
+{
+  "name": "Sentinel Fusion",
+  "short_name": "Sentinel",
+  "description": "Notas, canvas y memoria de tus proyectos, en tu equipo.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d0c12",
+  "theme_color": "#0d0c12",
+  "icons": [
+    { "src": "/assets/sentinel-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/sentinel-mark.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

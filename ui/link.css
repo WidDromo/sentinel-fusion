@@ -1,0 +1,7 @@
+#studio-pulse{display:grid;gap:12px;border:1px solid #8283af40;background:linear-gradient(108deg,#787bb010,transparent);border-radius:14px;padding:16px 20px;margin:0 0 18px;color:inherit}
+#studio-pulse:empty{display:none}
+#studio-pulse strong{font-size:14px;letter-spacing:.01em}
+#studio-pulse p{font-size:12px;opacity:.82;margin:0;line-height:1.6}
+#studio-pulse summary{cursor:pointer;font-size:13px}
+#studio-pulse details p{padding:7px 0;border-bottom:1px solid #8882;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#studio-pulse[data-live=yes] strong{color:#87c9b1}

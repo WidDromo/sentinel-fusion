@@ -1,0 +1,80 @@
+{
+  "name": "sentinel-fusion",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Local-first notes, canvas and code map. Linked Markdown notes that know your code.",
+  "main": "desktop/main.js",
+  "license": "MIT",
+  "bin": {
+    "sentinel": "bin/sentinel.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "live": "node app/live.js", "start": "node app/server.js",
+    "desktop": "electron .",
+    "mcp": "node app/mcp.js",
+    "bench": "node scripts/bench-retrieval.js --out bench/latest.json",
+    "bench:agent": "node scripts/bench-agent-io.js",
+    "test:tray": "node scripts/tray-selftest.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check app/atlas.js && node --check ui/atlas.js && node --check app/core.js && node --check app/security.js && node --check app/agent-tools.js && node --check app/mcp.js && node --check app/server.js && node --check app/workspace.js && node --check app/vault.js && node --check ui/editor.js && node --check ui/canvas.js && node --check ui/plugins.js && node --check ui/sw.js && node --check bin/sentinel.js && node --check ui/app.js && node --check desktop/main.js && node --check desktop/preload.js && node --check scripts/bench-retrieval.js && node --check scripts/bench-agent-io.js && node --check scripts/tray-selftest.js",
+    "build:win": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "io.sentinelfusion.app",
+    "productName": "Sentinel Fusion",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**",
+      "bin/**",
+      "assets/**",
+      "ui/**",
+      "desktop/**", "studio/**",
+      "examples/**",
+      "docs/**",
+      "package.json"
+    ],
+    "portable": {
+      "artifactName": "Sentinel-Fusion-Portable-${version}.${ext}"
+    },
+    "win": {
+      "icon": "assets/sentinel-mark.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sentinel Fusion",
+      "runAfterFinish": true,
+      "installerIcon": "assets/sentinel-mark.ico",
+      "uninstallerIcon": "assets/sentinel-mark.ico",
+      "uninstallDisplayName": "Sentinel Fusion",
+      "artifactName": "Sentinel-Fusion-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

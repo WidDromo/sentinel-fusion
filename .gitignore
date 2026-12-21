@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-*/
+.env
+*.log
+.DS_Store
+playwright-report/
+
+graphify-out/
+.graphify/
+*.tmp

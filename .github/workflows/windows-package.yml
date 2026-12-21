@@ -1,0 +1,21 @@
+name: Build Windows preview
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install
+        run: npm install
+      - name: Validate core
+        run: npm run check && npm test
+      - name: Build Windows executable
+        run: npm run build:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sentinel-Fusion-Windows-preview
+          path: dist/*
